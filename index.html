@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://www.kangminhyuk.co.kr/assets/kang-min-hyuk-social-white-gray.png">
   <title>KANG MIN HYUK · 공식 홈페이지</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./newspaper.css?v=20261214-snow">
+  <link rel="stylesheet" href="./newspaper.css?v=20261214-snowfall">
   <script type="module" src="./analytics/collect.js"></script>
 </head>
 <body class="home-page">
@@ -34,6 +34,7 @@
       <span class="masthead-caption">KANG MIN HYUK<br>강민혁 공식 홈페이지</span>
       <a class="masthead-logo" href="./index.html" aria-label="KANG MIN HYUK 홈">KMH<span>.</span></a>
       <span class="masthead-caption masthead-caption-right">오늘의 날짜<br><time id="today-date"></time></span>
+      <button class="snow-toggle" type="button" aria-pressed="true" hidden>눈 효과</button>
     </div>
     <nav class="masthead-nav" aria-label="주 메뉴">
       <a href="#about"><span>01</span> 소개</a>
@@ -52,7 +53,6 @@
         <p class="christmas-title" lang="en">Merry Christmas</p>
         <p>따뜻하고 평안한 크리스마스 보내세요.</p>
       </div>
-      <div class="christmas-snow" aria-hidden="true"></div>
     </section>
     <section id="news" class="editorial-news wrap" aria-labelledby="news-title">
       <div class="editorial-section-title"><h2 id="news-title" data-kmh-news>02 / NEWS</h2><span>새로운 소식</span></div>
@@ -105,6 +105,7 @@
     <section id="contact" class="editorial-contact wrap" aria-labelledby="contact-title"><div><span class="editorial-index">05 / CONTACT</span><h2 id="contact-title">함께할 이야기.</h2></div><p>공식 문의 창구를 준비하고 있습니다.</p></section>
   </main>
   <footer class="footer wrap"><a class="brand" href="./index.html">KMH<span class="dot">.</span></a><div><span>© 2026 KANG MIN HYUK</span><nav aria-label="홈페이지 정책 문서"><a href="./privacy.html">개인정보처리방침 <small>초안</small></a><a href="./terms.html">이용약관 <small>초안</small></a></nav><nav aria-label="DrumUp 정책 문서"><a href="./drumup/privacy.html">DrumUp 개인정보처리방침</a><a href="./drumup/terms.html">DrumUp 이용약관</a></nav></div><span class="footer-note">SEE YOU AGAIN.</span></footer>
+  <div class="christmas-snow" aria-hidden="true" hidden></div>
   <script>
     const today = new Date();
     const dateFormat = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long' });
@@ -116,6 +117,15 @@
     if (dateParts.year === '2026' && dateParts.month === '12') {
       document.body.classList.add('christmas-season');
       document.querySelector('.christmas-greeting').hidden = false;
+
+      const snow = document.querySelector('.christmas-snow');
+      const snowToggle = document.querySelector('.snow-toggle');
+      snow.hidden = false;
+      snowToggle.hidden = false;
+      snowToggle.addEventListener('click', () => {
+        snow.hidden = !snow.hidden;
+        snowToggle.setAttribute('aria-pressed', String(!snow.hidden));
+      });
     }
   </script>
 </body>

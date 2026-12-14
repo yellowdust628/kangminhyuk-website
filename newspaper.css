@@ -186,54 +186,74 @@
     linear-gradient(90deg, var(--christmas-paper), #f7efe300 41%),
     url("./assets/christmas-evergreen-2026.jpg") center 52% / cover no-repeat;
 }
-.christmas-snow { display: none; }
-.christmas-season .christmas-snow {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 39%;
-  display: block;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 38%);
-}
-.christmas-snow::before,
-.christmas-snow::after {
-  content: "";
-  position: absolute;
-  inset: -150px -16px 0;
-}
-.christmas-snow::before {
-  background-image:
-    radial-gradient(circle at 22px 36px, #fffe 0 1.8px, transparent 3px),
-    radial-gradient(circle at 118px 96px, #fffd 0 1.7px, transparent 2.8px),
-    radial-gradient(circle at 188px 54px, #fffc 0 1.3px, transparent 2.4px),
-    radial-gradient(circle at 272px 151px, #fffe 0 2px, transparent 3.4px),
-    radial-gradient(circle at 325px 25px, #fffc 0 1.5px, transparent 2.6px);
-  background-size: 348px 186px;
-}
-.christmas-snow::after {
-  background-image:
-    radial-gradient(circle at 62px 115px, #fffc 0 1.1px, transparent 2.1px),
-    radial-gradient(circle at 149px 44px, #fff9 0 1px, transparent 1.9px),
-    radial-gradient(circle at 211px 153px, #fff9 0 1.2px, transparent 2.2px),
-    radial-gradient(circle at 291px 75px, #fffc 0 1.4px, transparent 2.4px);
-  background-size: 319px 171px;
-}
+.christmas-snow,
+.snow-toggle { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
+  .christmas-season .masthead-top { position: relative; }
+  .christmas-season .snow-toggle:not([hidden]) {
+    display: inline-block;
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    min-height: 28px;
+    padding: 3px 7px;
+    border: 1px solid #aa9789;
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--christmas-green);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .christmas-season .snow-toggle[aria-pressed="true"] { background: var(--christmas-paper); }
+
+  .christmas-season .christmas-snow:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .christmas-snow::before,
+  .christmas-snow::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--snow-tile-height)) -24px 0;
+    background-size: var(--snow-tile-width) var(--snow-tile-height);
+    animation: christmas-snowfall var(--snow-duration) linear infinite;
+    animation-delay: var(--snow-delay);
+  }
   .christmas-season .christmas-snow::before {
-    --snow-drift: 12px;
-    --snow-fall: 132px;
-    animation: christmas-snowfall 5s linear both;
+    --snow-tile-width: 382px;
+    --snow-tile-height: 318px;
+    --snow-drift: 18px;
+    --snow-duration: 19s;
+    --snow-delay: -6s;
+    background-image:
+      radial-gradient(circle at 42px 57px, #fffe 1.7px, #685b493f 2.1px, transparent 2.8px),
+      radial-gradient(circle at 143px 211px, #fffd 1.5px, #685b493b 1.9px, transparent 2.6px),
+      radial-gradient(circle at 224px 103px, #fffe 2px, #685b493f 2.5px, transparent 3.4px),
+      radial-gradient(circle at 323px 274px, #fffe 1.7px, #685b493f 2.2px, transparent 3px);
   }
   .christmas-season .christmas-snow::after {
-    --snow-drift: -10px;
-    --snow-fall: 79px;
-    animation: christmas-snowfall 5s linear both;
+    --snow-tile-width: 419px;
+    --snow-tile-height: 276px;
+    --snow-drift: -14px;
+    --snow-duration: 27s;
+    --snow-delay: -15s;
+    background-image:
+      radial-gradient(circle at 77px 151px, #fffc 1.2px, #685b4937 1.5px, transparent 2.1px),
+      radial-gradient(circle at 185px 31px, #fffc 1.1px, #685b4937 1.5px, transparent 2px),
+      radial-gradient(circle at 288px 209px, #fffd 1.4px, #685b493b 1.7px, transparent 2.4px),
+      radial-gradient(circle at 379px 90px, #fffc 1.2px, #685b4937 1.6px, transparent 2.2px);
   }
-}
-@keyframes christmas-snowfall {
-  from { transform: translate(0, 0); }
-  to { transform: translate(var(--snow-drift), var(--snow-fall)); }
+  @keyframes christmas-snowfall {
+    from { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(var(--snow-drift), calc(var(--snow-tile-height) / 2), 0); }
+    to { transform: translate3d(0, var(--snow-tile-height), 0); }
+  }
 }
 .christmas-season .editorial-intro .editorial-index {
   color: var(--christmas-green);
