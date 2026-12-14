@@ -232,10 +232,10 @@
     --snow-duration: 19s;
     --snow-delay: -6s;
     background-image:
-      radial-gradient(circle at 42px 57px, #fffe 1.7px, #685b493f 2.1px, transparent 2.8px),
-      radial-gradient(circle at 143px 211px, #fffd 1.5px, #685b493b 1.9px, transparent 2.6px),
-      radial-gradient(circle at 224px 103px, #fffe 2px, #685b493f 2.5px, transparent 3.4px),
-      radial-gradient(circle at 323px 274px, #fffe 1.7px, #685b493f 2.2px, transparent 3px);
+      radial-gradient(circle at 42px 57px, #fffe 2px, #53657959 2.6px, transparent 3.4px),
+      radial-gradient(circle at 143px 211px, #fffd 1.8px, #53657953 2.4px, transparent 3.2px),
+      radial-gradient(circle at 224px 103px, #fffe 2.4px, #53657959 3px, transparent 4px),
+      radial-gradient(circle at 323px 274px, #fffe 2px, #53657959 2.7px, transparent 3.6px);
   }
   .christmas-season .christmas-snow::after {
     --snow-tile-width: 419px;
@@ -244,10 +244,10 @@
     --snow-duration: 27s;
     --snow-delay: -15s;
     background-image:
-      radial-gradient(circle at 77px 151px, #fffc 1.2px, #685b4937 1.5px, transparent 2.1px),
-      radial-gradient(circle at 185px 31px, #fffc 1.1px, #685b4937 1.5px, transparent 2px),
-      radial-gradient(circle at 288px 209px, #fffd 1.4px, #685b493b 1.7px, transparent 2.4px),
-      radial-gradient(circle at 379px 90px, #fffc 1.2px, #685b4937 1.6px, transparent 2.2px);
+      radial-gradient(circle at 77px 151px, #fffc 1.4px, #5365794d 1.9px, transparent 2.6px),
+      radial-gradient(circle at 185px 31px, #fffc 1.3px, #5365794d 1.9px, transparent 2.5px),
+      radial-gradient(circle at 288px 209px, #fffd 1.7px, #53657953 2.1px, transparent 3px),
+      radial-gradient(circle at 379px 90px, #fffc 1.4px, #5365794d 2px, transparent 2.7px);
   }
   @keyframes christmas-snowfall {
     from { transform: translate3d(0, 0, 0); }
