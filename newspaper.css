@@ -153,3 +153,81 @@
   .editorial-channel-image { width: 68px; height: 68px; }
   .editorial-channel-name { font-size: 25px; }
 }
+
+/* December 2026 homepage */
+.christmas-season {
+  --christmas-paper: #f7efe3;
+  --christmas-red: #782837;
+  --christmas-green: #2f4838;
+}
+.christmas-season .masthead-logo span { color: var(--christmas-red); }
+.christmas-season .masthead-nav { border-block-color: #946971; }
+.christmas-season .masthead-nav a:hover { color: var(--christmas-red); }
+
+.christmas-season .editorial-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  row-gap: 0;
+  min-height: 230px;
+  margin-block: 18px 28px;
+  padding: 26px clamp(20px, 4.5vw, 68px);
+  border-block: 1px solid #d8c6b5;
+  background: var(--christmas-paper);
+}
+.christmas-season .editorial-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 38%;
+  background:
+    linear-gradient(90deg, var(--christmas-paper), #f7efe300 41%),
+    url("./assets/christmas-evergreen-2026.jpg") center 52% / cover no-repeat;
+}
+.christmas-season .editorial-intro .editorial-index {
+  color: var(--christmas-green);
+  margin-bottom: 7px;
+}
+.christmas-season .editorial-intro h1 {
+  color: var(--christmas-green);
+  font-size: clamp(14px, 1.5vw, 18px);
+}
+.christmas-season .editorial-intro > p { display: none; }
+.christmas-greeting { margin-top: 9px; }
+.christmas-season .christmas-greeting p {
+  width: auto;
+  margin: 0;
+  color: var(--christmas-green);
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.christmas-season .christmas-greeting .christmas-title {
+  margin-bottom: 8px;
+  color: var(--christmas-red);
+  font-family: var(--editorial-serif);
+  font-size: clamp(35px, 4.4vw, 62px);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+.christmas-season .editorial-news .editorial-section-title { border-top-color: var(--christmas-green); }
+
+@media (max-width: 700px) {
+  .christmas-season .editorial-intro {
+    grid-template-columns: minmax(0, 64%);
+    min-height: 186px;
+    margin-block: 14px 22px;
+    padding: 18px;
+  }
+  .christmas-season .editorial-intro::before {
+    inset-inline-start: 31%;
+    background-image:
+      linear-gradient(90deg, var(--christmas-paper), #f7efe300 66%),
+      url("./assets/christmas-evergreen-2026.jpg");
+    background-position: center, 70% center;
+  }
+  .christmas-season .christmas-greeting p { font-size: 13px; }
+  .christmas-season .christmas-greeting .christmas-title { font-size: clamp(30px, 8vw, 50px); }
+}

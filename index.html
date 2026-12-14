@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://www.kangminhyuk.co.kr/assets/kang-min-hyuk-social-white-gray.png">
   <title>KANG MIN HYUK · 공식 홈페이지</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./newspaper.css">
+  <link rel="stylesheet" href="./newspaper.css?v=20261214">
   <script type="module" src="./analytics/collect.js"></script>
 </head>
 <body class="home-page">
@@ -48,6 +48,10 @@
       <span class="editorial-index">01 / ABOUT</span>
       <h1 id="hero-title">안녕하세요, 강민혁입니다.</h1>
       <p>음악과 글, 그리고 새로운 이야기.</p>
+      <div class="christmas-greeting" hidden>
+        <p class="christmas-title" lang="en">Merry Christmas</p>
+        <p>따뜻하고 평안한 크리스마스 보내세요.</p>
+      </div>
     </section>
     <section id="news" class="editorial-news wrap" aria-labelledby="news-title">
       <div class="editorial-section-title"><h2 id="news-title" data-kmh-news>02 / NEWS</h2><span>새로운 소식</span></div>
@@ -108,6 +112,11 @@
     const dateParts = Object.fromEntries(dateFormat.formatToParts(today).map(part => [part.type, part.value]));
     dateElement.textContent = dateFormat.format(today);
     dateElement.dateTime = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+
+    if (dateParts.year === '2026' && dateParts.month === '12') {
+      document.body.classList.add('christmas-season');
+      document.querySelector('.christmas-greeting').hidden = false;
+    }
   </script>
 </body>
 </html>
